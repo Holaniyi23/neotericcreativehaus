@@ -5,9 +5,12 @@ import { useState } from "react";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  const [submitting, setSubmitting] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
@@ -17,7 +20,26 @@ export default function ContactPage() {
     if (!data.get("message")) newErrors.message = "Message is required";
     setErrors(newErrors);
     if (Object.keys(newErrors).length === 0) {
-      setSubmitted(true);
+      setSubmitting(true);
+      try {
+        const res = await fetch("/api/enquiry", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: data.get("name"),
+            email: data.get("email"),
+            company: data.get("company"),
+            message: data.get("message"),
+            type: "contact",
+          }),
+        });
+        if (res.ok) setSubmitted(true);
+        else setError("Submission failed. Please try again.");
+      } catch {
+        setError("Network error. Please try again.");
+      } finally {
+        setSubmitting(false);
+      }
     }
   }
 
@@ -56,7 +78,7 @@ export default function ContactPage() {
                     {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
                   </div>
                   <button type="submit" className="inline-flex items-center px-8 py-4 bg-[var(--color-navy)] text-white text-sm font-semibold hover:bg-[var(--color-brand-blue)] hover:text-[var(--color-navy)] transition-all duration-300">
-                    Send Message
+                    {submitting ? "Sending..." : "Send Message"}
                   </button>
                 </form>
               )}

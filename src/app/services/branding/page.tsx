@@ -1,5 +1,7 @@
 ﻿import PageHeader from "@/components/shared/PageHeader";
 import Link from "next/link";
+import Accordion from "@/components/shared/Accordion";
+import Breadcrumbs from "@/components/shared/Breadcrumbs";
 
 export const metadata = {
   title: "Brand & Creative Services | Neoteric Creative Haus",
@@ -15,10 +17,16 @@ const services = [
   { title: "Marketing Creatives", desc: "Campaign visuals, ad creatives and promotional materials designed for conversion." },
 ];
 
+const faqs = [
+  { question: "How long does a branding project take?", answer: "Typically 4-8 weeks depending on scope. A logo alone may take 2-3 weeks, while a full identity system can take 6-8 weeks." },
+  { question: "Do you provide brand guidelines?", answer: "Yes. Every identity project includes comprehensive brand guidelines covering logo usage, colour palette, typography and application rules." },
+  { question: "Can you work with an existing brand?", answer: "Absolutely. We can refresh, refine or completely rebrand existing businesses." },
+];
+
 export default function BrandingPage() {
   return (
     <>
-      <PageHeader
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: "Brand & Creative" }]} />\n      <PageHeader
         label="Brand & Creative"
         title="Brand & Creative Services"
         description="Strategy, identity and visual systems that give businesses a distinctive presence."
@@ -35,10 +43,18 @@ export default function BrandingPage() {
           </div>
         </div>
       </section>
+
+      <section className="py-24 lg:py-32 bg-[var(--color-warm-neutral)]">
+        <div className="max-w-3xl mx-auto px-6 lg:px-12">
+          <h2 className="text-3xl font-bold text-[var(--color-navy)] mb-8">Frequently Asked Questions</h2>
+          <Accordion items={faqs} />
+        </div>
+      </section>
+
       <section className="py-24 lg:py-32 bg-[var(--color-navy)] text-white">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Ready to build your brand?</h2>
-          <Link href="/start-a-project" className="inline-flex items-center px-8 py-4 bg-[var(--color-brand-blue)] text-[var(--color-navy)] text-sm font-semibold hover:bg-white transition-all duration-300">
+          <Link href="/start-a-project?service=branding" className="inline-flex items-center px-8 py-4 bg-[var(--color-brand-blue)] text-[var(--color-navy)] text-sm font-semibold hover:bg-white transition-all duration-300">
             Start a Project
           </Link>
         </div>
