@@ -1,5 +1,6 @@
 ﻿import Image from "next/image";
 import Link from "next/link";
+import { socialLinks } from "@/data/social-links";
 
 const footerLinks = {
   services: [
@@ -13,7 +14,7 @@ const footerLinks = {
   company: [
     { href: "/about", label: "About" },
     { href: "/work", label: "Our Work" },
-    { href: "/insights", label: "Insights" },
+    { href: "/labs", label: "Labs" },
     { href: "/contact", label: "Contact" },
     { href: "/start-a-project", label: "Start a Project" },
   ],
@@ -37,7 +38,7 @@ export default function Footer() {
               height={58}
               className="h-10 w-auto mb-6"
             />
-            <p className="text-sm text-white/70 leading-relaxed max-w-xs">
+            <p className="text-sm text-white/80 leading-relaxed max-w-xs">
               We turn bold ideas into brands, digital experiences and business
               solutions. From brand identity and websites to intelligent business
               systems.
@@ -57,7 +58,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/70 hover:text-white transition-colors duration-200"
+                    className="text-sm text-white/80 hover:text-white transition-colors duration-200"
                   >
                     {link.label}
                   </Link>
@@ -76,7 +77,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/70 hover:text-white transition-colors duration-200"
+                    className="text-sm text-white/80 hover:text-white transition-colors duration-200"
                   >
                     {link.label}
                   </Link>
@@ -94,7 +95,7 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:neotericcreativehaus@gmail.com"
-                  className="text-sm text-white/70 hover:text-white transition-colors duration-200"
+                  className="text-sm text-white/80 hover:text-white transition-colors duration-200"
                 >
                   neotericcreativehaus@gmail.com
                 </a>
@@ -113,7 +114,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-white/50">
+          <p className="text-xs text-white/60">
             &copy; 2026 Neoteric Creative Haus. All rights
             reserved.
           </p>
@@ -122,10 +123,24 @@ export default function Footer() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-xs text-white/50 hover:text-white/80 transition-colors duration-200"
+                className="text-xs text-white/60 hover:text-white/80 transition-colors duration-200"
               >
                 {link.label}
               </Link>
+            ))}
+          </div>
+          <div className="flex gap-4">
+            {socialLinks.map((social) => (
+              <a
+                key={social.id}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 flex items-center justify-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-[var(--color-brand-blue)] hover:border-[var(--color-brand-blue)] transition-all duration-300"
+                aria-label={social.label}
+              >
+                <span className="text-xs" dangerouslySetInnerHTML={{ __html: social.icon }} />
+              </a>
             ))}
           </div>
         </div>

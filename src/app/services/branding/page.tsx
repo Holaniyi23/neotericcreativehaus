@@ -26,7 +26,8 @@ const faqs = [
 export default function BrandingPage() {
   return (
     <>
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: "Brand & Creative" }]} />\n      <PageHeader
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: "Brand & Creative" }]} />
+      <PageHeader
         label="Brand & Creative"
         title="Brand & Creative Services"
         description="Strategy, identity and visual systems that give businesses a distinctive presence."

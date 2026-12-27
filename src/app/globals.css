@@ -10,8 +10,8 @@
 
   /* Text Colors */
   --color-text-primary: #161E31;
-  --color-text-secondary: #4A5568;
-  --color-text-muted: #718096;
+  --color-text-secondary: #374151;
+  --color-text-muted: #6B7280;
   --color-text-on-dark: #FFFFFF;
 
   /* Backgrounds */
@@ -96,4 +96,14 @@ a {
 img {
   max-width: 100%;
   height: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-blue);
+  outline-offset: 2px;
+}
+
+::placeholder {
+  color: #9CA3AF;
+  opacity: 1;
 }

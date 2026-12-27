@@ -1,4 +1,6 @@
-﻿export default function Home() {
+﻿import Image from "next/image";
+
+export default function Home() {
   return (
     <>
       {/* SECTION 01 — HERO */}
@@ -33,16 +35,16 @@
               </div>
             </div>
             <div className="lg:col-span-5 hidden lg:flex justify-end">
-              <div className="relative w-full max-w-md aspect-square bg-[var(--color-warm-neutral)] flex items-center justify-center">
-                <div className="absolute inset-8 border border-[var(--color-brand-blue)]/30" />
-                <div className="text-center px-8">
-                  <p className="text-6xl font-bold text-[var(--color-navy)] mb-2">
-                    Haus
-                  </p>
-                  <p className="text-sm tracking-widest uppercase text-[var(--color-text-muted)]">
-                    Where bold ideas find
-                  </p>
-                </div>
+              <div className="relative w-full max-w-md aspect-square">
+                <Image
+                  src="/images/hero-tech.jpg"
+                  alt="Technology workspace"
+                  width={600}
+                  height={600}
+                  className="w-full h-full object-cover rounded-lg shadow-xl"
+                  priority
+                />
+                <div className="absolute inset-8 border border-[var(--color-brand-blue)]/30 rounded-lg" />
               </div>
             </div>
           </div>
@@ -52,24 +54,33 @@
       {/* SECTION 02 — INTRODUCTION */}
       <section className="py-24 lg:py-32 bg-[var(--color-warm-neutral)]">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5">
-              <h2 className="text-4xl md:text-5xl font-bold text-[var(--color-navy)] leading-tight">
+              <h2 className="text-4xl md:text-5xl font-bold text-[var(--color-navy)] leading-tight mb-8">
                 More than creative. Built for progress.
               </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <p className="text-lg text-[var(--color-text-secondary)] leading-relaxed">
+                  Neoteric Creative Haus combines strategy, design and technology
+                  to help businesses solve problems and create opportunities. We
+                  believe that great work happens when creative thinking meets
+                  technical precision.
+                </p>
+                <p className="text-lg text-[var(--color-text-secondary)] leading-relaxed">
+                  From brand identity and websites to intelligent business systems,
+                  we build digital experiences that are not just visually striking
+                  but genuinely useful for the businesses we serve.
+                </p>
+              </div>
             </div>
             <div className="lg:col-span-6 lg:col-start-7">
-              <p className="text-lg text-[var(--color-text-secondary)] leading-relaxed mb-6">
-                Neoteric Creative Haus combines strategy, design and technology
-                to help businesses solve problems and create opportunities. We
-                believe that great work happens when creative thinking meets
-                technical precision.
-              </p>
-              <p className="text-lg text-[var(--color-text-secondary)] leading-relaxed">
-                From brand identity and websites to intelligent business systems,
-                we build digital experiences that are not just visually striking
-                but genuinely useful for the businesses we serve.
-              </p>
+              <Image
+                src="/images/about-collab.jpg"
+                alt="Creative collaboration"
+                width={800}
+                height={600}
+                className="w-full h-auto rounded-lg shadow-lg"
+              />
             </div>
           </div>
         </div>
@@ -96,7 +107,6 @@
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Project 1 */}
             <a href="/work/restaurant-system" className="group block">
               <div className="aspect-[4/3] bg-[var(--color-warm-neutral)] flex items-center justify-center mb-6 relative overflow-hidden">
                 <div className="absolute inset-0 bg-[var(--color-navy)]/5 group-hover:bg-[var(--color-navy)]/10 transition-colors" />
@@ -112,7 +122,6 @@
               </p>
             </a>
 
-            {/* Project 2 */}
             <a href="/work/smash-brothers" className="group block">
               <div className="aspect-[4/3] bg-[var(--color-warm-neutral)] flex items-center justify-center mb-6 relative overflow-hidden">
                 <div className="absolute inset-0 bg-[var(--color-navy)]/5 group-hover:bg-[var(--color-navy)]/10 transition-colors" />
@@ -125,38 +134,6 @@
               </h3>
               <p className="text-sm text-[var(--color-text-muted)] mt-2">
                 Restaurant website redesign concept — Premium presentation &amp; online ordering
-              </p>
-            </a>
-
-            {/* Project 3 */}
-            <a href="/work/church-connect" className="group block">
-              <div className="aspect-[4/3] bg-[var(--color-warm-neutral)] flex items-center justify-center mb-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-[var(--color-navy)]/5 group-hover:bg-[var(--color-navy)]/10 transition-colors" />
-                <span className="text-2xl font-bold text-[var(--color-navy)]/30">
-                  Church Connect
-                </span>
-              </div>
-              <h3 className="text-xl font-bold text-[var(--color-navy)] group-hover:text-[var(--color-brand-blue)] transition-colors">
-                Church Connect
-              </h3>
-              <p className="text-sm text-[var(--color-text-muted)] mt-2">
-                Church-focused mobile application — Product concept
-              </p>
-            </a>
-
-            {/* Project 4 */}
-            <a href="/work" className="group block">
-              <div className="aspect-[4/3] bg-[var(--color-warm-neutral)] flex items-center justify-center mb-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-[var(--color-navy)]/5 group-hover:bg-[var(--color-navy)]/10 transition-colors" />
-                <span className="text-2xl font-bold text-[var(--color-navy)]/30">
-                  Branding
-                </span>
-              </div>
-              <h3 className="text-xl font-bold text-[var(--color-navy)] group-hover:text-[var(--color-brand-blue)] transition-colors">
-                Brand Identity Projects
-              </h3>
-              <p className="text-sm text-[var(--color-text-muted)] mt-2">
-                Logo design, visual identity systems &amp; brand guidelines
               </p>
             </a>
           </div>
@@ -176,61 +153,91 @@
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Brand & Creative */}
-            <div className="border border-white/10 p-8 lg:p-10 hover:border-[var(--color-brand-blue)] transition-colors duration-300">
-              <h3 className="text-2xl font-bold text-white mb-4">
-                Brand &amp; Creative
-              </h3>
-              <p className="text-white/70 text-sm leading-relaxed mb-6">
-                Strategy, identity and visual systems that give businesses a
-                distinctive presence.
-              </p>
-              <ul className="space-y-2 text-sm text-white/60">
-                <li>Brand strategy</li>
-                <li>Logo design</li>
-                <li>Visual identity systems</li>
-                <li>Graphic design</li>
-                <li>Social media management</li>
-                <li>Marketing creatives</li>
-              </ul>
+            <div className="border border-white/10 overflow-hidden hover:border-[var(--color-brand-blue)] transition-colors duration-300">
+              <div className="aspect-[16/9] relative">
+                <Image
+                  src="/images/branding.jpg"
+                  alt="Brand creative work"
+                  width={800}
+                  height={450}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-8 lg:p-10">
+                <h3 className="text-2xl font-bold text-white mb-4">
+                  Brand &amp; Creative
+                </h3>
+                <p className="text-white/80 text-sm leading-relaxed mb-6">
+                  Strategy, identity and visual systems that give businesses a
+                  distinctive presence.
+                </p>
+                <ul className="space-y-2 text-sm text-white/70">
+                  <li>Brand strategy</li>
+                  <li>Logo design</li>
+                  <li>Visual identity systems</li>
+                  <li>Graphic design</li>
+                  <li>Social media management</li>
+                  <li>Marketing creatives</li>
+                </ul>
+              </div>
             </div>
 
-            {/* Websites & Digital Commerce */}
-            <div className="border border-white/10 p-8 lg:p-10 hover:border-[var(--color-brand-blue)] transition-colors duration-300">
-              <h3 className="text-2xl font-bold text-white mb-4">
-                Websites &amp; Digital Commerce
-              </h3>
-              <p className="text-white/70 text-sm leading-relaxed mb-6">
-                High-performance websites and e-commerce platforms built for
-                conversion.
-              </p>
-              <ul className="space-y-2 text-sm text-white/60">
-                <li>Business website development</li>
-                <li>Website redesign</li>
-                <li>E-commerce development</li>
-                <li>Shopify &amp; WooCommerce</li>
-                <li>Restaurant websites</li>
-                <li>Online ordering systems</li>
-              </ul>
+            <div className="border border-white/10 overflow-hidden hover:border-[var(--color-brand-blue)] transition-colors duration-300">
+              <div className="aspect-[16/9] relative">
+                <Image
+                  src="/images/web-dev.jpg"
+                  alt="Web development"
+                  width={800}
+                  height={450}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-8 lg:p-10">
+                <h3 className="text-2xl font-bold text-white mb-4">
+                  Websites &amp; Digital Commerce
+                </h3>
+                <p className="text-white/80 text-sm leading-relaxed mb-6">
+                  High-performance websites and e-commerce platforms built for
+                  conversion.
+                </p>
+                <ul className="space-y-2 text-sm text-white/70">
+                  <li>Business website development</li>
+                  <li>Website redesign</li>
+                  <li>E-commerce development</li>
+                  <li>Shopify &amp; WooCommerce</li>
+                  <li>Restaurant websites</li>
+                  <li>Online ordering systems</li>
+                </ul>
+              </div>
             </div>
 
-            {/* Software & AI Solutions */}
-            <div className="border border-white/10 p-8 lg:p-10 hover:border-[var(--color-brand-blue)] transition-colors duration-300">
-              <h3 className="text-2xl font-bold text-white mb-4">
-                Software &amp; AI Solutions
-              </h3>
-              <p className="text-white/70 text-sm leading-relaxed mb-6">
-                Custom software, AI assistants and automation that transform
-                operations.
-              </p>
-              <ul className="space-y-2 text-sm text-white/60">
-                <li>Custom business software</li>
-                <li>AI website assistants</li>
-                <li>AI-powered workflows</li>
-                <li>Restaurant management systems</li>
-                <li>Point-of-sale systems</li>
-                <li>Mobile application development</li>
-              </ul>
+            <div className="border border-white/10 overflow-hidden hover:border-[var(--color-brand-blue)] transition-colors duration-300">
+              <div className="aspect-[16/9] relative">
+                <Image
+                  src="/images/software-ai.jpg"
+                  alt="Software and AI technology"
+                  width={800}
+                  height={450}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-8 lg:p-10">
+                <h3 className="text-2xl font-bold text-white mb-4">
+                  Software &amp; AI Solutions
+                </h3>
+                <p className="text-white/80 text-sm leading-relaxed mb-6">
+                  Custom software, AI assistants and automation that transform
+                  operations.
+                </p>
+                <ul className="space-y-2 text-sm text-white/70">
+                  <li>Custom business software</li>
+                  <li>AI website assistants</li>
+                  <li>AI-powered workflows</li>
+                  <li>Restaurant management systems</li>
+                  <li>Point-of-sale systems</li>
+                  <li>Mobile application development</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -447,50 +454,52 @@
         </div>
       </section>
 
-      {/* SECTION 09 — INSIGHTS */}
-      <section className="py-24 lg:py-32 bg-white">
+      {/* SECTION 09 — BUILT AT NEOTERIC */}
+      <section className="py-24 lg:py-32 bg-[var(--color-warm-neutral)]">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-16">
             <div>
               <p className="text-sm font-semibold tracking-widest uppercase text-[var(--color-brand-blue)] mb-4">
-                Insights
+                Built at Neoteric
               </p>
               <h2 className="text-4xl md:text-5xl font-bold text-[var(--color-navy)]">
-                Thinking that moves you forward.
+                From Neoteric Labs.
               </h2>
             </div>
             <a
-              href="/insights"
+              href="/labs"
               className="mt-6 md:mt-0 text-sm font-semibold text-[var(--color-navy)] hover:text-[var(--color-brand-blue)] transition-colors"
             >
-              Read all insights &rarr;
+              Explore Neoteric Labs &rarr;
             </a>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "How AI is transforming small business operations",
-                category: "AI & Technology",
-              },
-              {
-                title: "Why your restaurant needs more than a menu website",
-                category: "Web Development",
-              },
-              {
-                title: "Building a brand identity that actually works",
-                category: "Branding",
-              },
-            ].map((article) => (
-              <a key={article.title} href="/insights" className="group block">
-                <div className="aspect-[16/9] bg-[var(--color-warm-neutral)] mb-4" />
-                <p className="text-xs font-semibold tracking-widest uppercase text-[var(--color-brand-blue)] mb-2">
-                  {article.category}
-                </p>
-                <h3 className="text-lg font-bold text-[var(--color-navy)] group-hover:text-[var(--color-brand-blue)] transition-colors">
-                  {article.title}
-                </h3>
-              </a>
-            ))}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <a href="/labs/checkscam" className="group block bg-white p-8 hover:shadow-lg transition-shadow duration-300">
+              <div className="aspect-[16/9] bg-[var(--color-warm-neutral)] flex items-center justify-center mb-6 relative overflow-hidden">
+                <span className="text-xl font-bold text-[var(--color-navy)]/30">CheckScam</span>
+              </div>
+              <div className="flex items-center gap-3 mb-2">
+                <span className="text-xs font-semibold tracking-widest uppercase text-[var(--color-brand-blue)]">Internal Product</span>
+                <span className="text-xs font-semibold tracking-widest uppercase text-[var(--color-navy)]/40">Available</span>
+              </div>
+              <h3 className="text-xl font-bold text-[var(--color-navy)] group-hover:text-[var(--color-brand-blue)] transition-colors">
+                CheckScam
+              </h3>
+              <p className="text-sm text-[var(--color-text-secondary)] mt-2">
+                Online scam-awareness and detection platform that helps users identify and verify potential scams.
+              </p>
+              <span className="inline-block mt-4 text-sm font-semibold text-[var(--color-navy)] group-hover:text-[var(--color-brand-blue)] transition-colors">
+                Explore Product &rarr;
+              </span>
+            </a>
+            <div className="bg-white p-8 flex items-center justify-center border border-dashed border-[var(--color-border)]">
+              <div className="text-center">
+                <p className="text-[var(--color-text-muted)] text-sm mb-2">More products in development</p>
+                <a href="/labs" className="text-sm font-semibold text-[var(--color-brand-blue)] hover:underline">
+                  Follow Neoteric Labs &rarr;
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
