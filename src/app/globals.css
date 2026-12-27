@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand Colors */
+  --color-navy: #161E31;
+  --color-brand-blue: #7099F8;
+  --color-white: #FFFFFF;
+  --color-warm-neutral: #F5F3F0;
+  --color-warm-neutral-dark: #EDEAE5;
+
+  /* Text Colors */
+  --color-text-primary: #161E31;
+  --color-text-secondary: #4A5568;
+  --color-text-muted: #718096;
+  --color-text-on-dark: #FFFFFF;
+
+  /* Backgrounds */
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #F5F3F0;
+  --color-bg-dark: #161E31;
+
+  /* Borders */
+  --color-border: #E2E8F0;
+  --color-border-dark: #2D3748;
+
+  /* Typography */
+  --font-primary: "Montserrat", sans-serif;
+  --font-display: "Montserrat", sans-serif;
+
+  /* Spacing */
+  --spacing-section: 6rem;
+  --spacing-section-sm: 4rem;
+  --spacing-container: 1.5rem;
+  --spacing-container-lg: 3rem;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(22, 30, 49, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(22, 30, 49, 0.1), 0 2px 4px -2px rgba(22, 30, 49, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(22, 30, 49, 0.1), 0 4px 6px -4px rgba(22, 30, 49, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(22, 30, 49, 0.1), 0 8px 10px -6px rgba(22, 30, 49, 0.1);
+}
+
+@theme inline {
+  --color-navy: var(--color-navy);
+  --color-brand-blue: var(--color-brand-blue);
+  --color-white: var(--color-white);
+  --color-warm-neutral: var(--color-warm-neutral);
+  --color-warm-neutral-dark: var(--color-warm-neutral-dark);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-on-dark: var(--color-text-on-dark);
+  --color-bg-primary: var(--color-bg-primary);
+  --color-bg-secondary: var(--color-bg-secondary);
+  --color-bg-dark: var(--color-bg-dark);
+  --color-border: var(--color-border);
+  --color-border-dark: var(--color-border-dark);
+  --font-sans: var(--font-primary);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-brand-blue);
+  color: var(--color-navy);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-navy);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
